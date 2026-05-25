@@ -1,0 +1,10 @@
+com\ruleengine\entity\Rule.class
+com\ruleengine\repository\RuleRepository.class
+com\ruleengine\dto\RuleDTO$RuleDTOBuilder.class
+com\ruleengine\entity\Rule$RuleBuilder.class
+com\ruleengine\entity\Rule$RuleStatus.class
+com\ruleengine\RuleEngineApplication.class
+com\ruleengine\service\RuleService.class
+com\ruleengine\dto\RuleDTO.class
+com\ruleengine\RuleEngineApplication$1.class
+com\ruleengine\controller\RuleController.class

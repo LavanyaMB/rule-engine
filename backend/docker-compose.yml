@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ruleenginedb
+      POSTGRES_USER: ruleengine
+      POSTGRES_PASSWORD: ruleengine123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  rule-engine-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ruleenginedb
+      SPRING_DATASOURCE_USERNAME: ruleengine
+      SPRING_DATASOURCE_PASSWORD: ruleengine123
+
+  rule-engine-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - rule-engine-api
+
+volumes:
+  postgres_data:
